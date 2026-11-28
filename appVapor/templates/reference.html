@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Steam Inspired UI</title>
+    <link rel="stylesheet" href="../static/css/utilities.css">
+    <link rel="stylesheet" href="../static/css/steamui.css">
+</head>
+
+<body>
+    <!--NAVBAR-->
+    <!--The navbar is the only one that should be outside of the navigation bar.-->>
+    <nav class="navbar">
+         <!--All the navigation bar must go inside a navbar-container-->
+        <div class="navbar-container">
+            <div class="navbar-toggler">
+                <!--This is the label for the 3 lines: the image that appears to the far left when the image is lower than 720px-->
+                <label for="navToggle" class="navbar-toggler-icon"></label>
+            </div>
+            <!--This is the image that will be used as the logo of the page. It should send you back to the starting page-->
+            <div class="navbar-logo">
+                <a href="https://store.steampowered.com/?snr=1_5_9__global-header">
+                    <img src="https://store.akamai.steamstatic.com/public/shared/images/header/logo_steam.svg?t=962016"
+                        width="176" height="44">
+                </a>
+            </div>
+            <!--With this input, we begin asigning the items-->
+            <input type="checkbox" id="navToggle">
+            <ul class="navbar-nav">
+                <li class="navbar-toggler">
+                    <label for="navToggle" class="navbar-toggler-icon"></label>  <!--This corresponds to the X: the image that appears in case of having a screen with width of 720 or less and we select the 3 lines-->
+                </li>
+                <!--This is for each item that we want to add WITH a dropdown-->
+                <li class="navbar-item active"> <!--VERY IMPORTANT: the active item should be the one where we are in the moment. The rest must be only navbar-items.-->
+                    <a class="navbar-link" href="#">Shop</a> 
+                    <!--For each element that has to appear in the dropdown-->
+                    <div class="navbar-dropdown">
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                    </div>
+                </li>
+                <!--This is for each item that we want to add WITHOUT a dropdown-->
+                <li class="navbar-item">
+                    <a class="navbar-link" href="#">Chat</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!--Every page should have a page container, where everything else will be placed. if needbe, a new container 
+    with bigger max-width can be created in case of the width being too short-->
+    <div class="page-container">
+        <!--MENU BAR-->
+        <div class="menubar">
+            <!--The menubar consists essentially of multiple menubar-items that will be placed to the left, and a search bar to the right-->
+            <!--Example of an item WITH the dropdown-->
+            <div class="menubar-item">
+                <!--this is the head of the item in menubar-->
+                <a href="#" class="menubar-link">Categories</a>
+                <!--Each "menubar-dropdown menubar-dropdown-grid" stands for a column. In this example, there are a total of 4 -->
+               <!--In order to divide the elements inside the same column, a dropdown divider can be added. Besides, with subheaders it
+               is possible to give a little header to either a column or a subsection.-->
+                <div class="menubar-dropdown menubar-dropdown-grid">
+                    <div class="dropdown-grid-item">
+                        <h4 class="dropdown-subheader">Subheader</h4>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <h4 class="dropdown-subheader">Subheader</h4>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                    </div>
+                    <div class="dropdown-grid-item">
+                        <h4 class="dropdown-subheader">Subheader</h4>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <div class="dropdown-divider"></div>
+                        <a href="#" class="dropdown-link">Test</a>
+                        <a href="#" class="dropdown-link">Test</a>
+                    </div>
+                </div>
+            </div>
+            <!--Example of an item WITHOUT the dropdown-->
+            <div class="menubar-item">
+                <a href="#" class="menubar-link">Points</a>
+            </div>
+            <div class="menubar-spacer"></div> <!--This is used to place the searchbar at the far right-->
+            <div class="menubar-search">
+                <!--This is the search bar to add the text-->
+                <input type="search" name="search" id="search" placeholder="Search">
+                <!--This is works like the button to confirm search. Don't forget to put the btn-search class-->
+                <a href="#" class="btn-search">
+                    <!--This is the magnifying glass that can be clicked. A normal image would work fine.-->
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                        stroke="#687688" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-search">
+                        <circle cx="11" cy="11" r="8" />
+                        <path d="m21 21-4.3-4.3" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+
+        <!--Buttons-->
+        <h2>Buttons</h2>
+        <!--There are 3 types: primary, secondary and tertiary, where the only differences is the looks. There are also 3 posible
+        sizes; sm, lg and adding nothing extra, which is the "normal" one-->
+
+        <!--NOTE: inside a page, elements should be grouped in "container" divs.-->
+        <div class="container">
+            <button class="btn btn-primary btn-lg">PLAY</button>
+            <button class="btn btn-secondary btn">STOP</button>
+            <button class="btn btn-tertiary btn-sm">Shop</button>
+        </div>
+
+        <!--Cards-->
+        <!--Cards come in a variety of flavours, those being normal ones, small ones and the ones with gradients-->
+        <h2>Cards</h2>
+        <!--normal card-->
+        <div class="container mb-40">
+            <div class="card">
+                <a href="#">  <!--First comes the image of the card-->
+                    <img src="https://placehold.co/306x350" alt="Card Image" class="card-img">
+                </a>
+                <!--Then the body comes, which contains the text information-->
+                <div class="card-body">
+                    <!--You add title, then a text-->
+                    <h5 class="card-title">Card normal</h5>
+                    <p class="card-text">Lorem ipsum dolor sit amet consectetur adipisicing elit. Fuga, ullam!</p>
+                    
+                    <!--when creating a card, price can be stated as a discount.-->
+                    <div class="card-price">
+                        <div class="card-price-discount">-60%</div> <!--the discounted amount-->
+                        <div class="card-discount-prices">
+                            <span class="card-price-original">19,99€</span> <!--the og price-->
+                            <span class="card-price-new">7,99€</span> <!--the new price-->
+                        </div>
+                        <a href="#" class="btn btn-card">View in Shop</a> <!--buttons can be added as well, although it is reccomended
+                        to only have either a price, or a button, not both at the same time-->
+                    </div>
+                    </div>
+                </div>
+            <!--small card-->
+            <div class="card card-sm">
+                <a href="#">
+                    <img src="https://placehold.co/230x110" alt="Card Image" class="card-img">
+                </a>
+                <div class="card-body">
+                    <div class="card-price">
+                        <span class="card-pricetag">Free</span> <!--This is a way to show the price normally-->
+                    </div>
+                </div>
+            </div>
+            
+            <!--Card gradients-->
+            <!--NOTE: in gradients there are styles. If someone wants to use a gradient card, communicate the team about how you managed it,
+            as the style should be done in a css.-->
+            <div class="card card-gradient" style="--card-gradient-color: rgb(139,0,0)">
+                <a href="#">
+                    <img src="https://placehold.co/226x219" alt="Card Image">
+                    <div class="card-body">
+                        <h5 class="card-title">ROLEPLAY</h5>
+                    </div>
+                </a>
+            </div>
+
+            </div>
+            <!--NOTE: if you want 2 cards to be piled up, put both of them in a classless div.-->
+            
+        <!--BANNER-->
+        <!--Important note: the total width of the elements inside of the banner div should total 940px. If a different size is wanted, 
+        ask the team to change the width of the page container, or to create another one with bigger size-->
+        <h2>Banner</h2>
+        <div class="banner mb-40"> <!--The mb-40 is to add a margin bottom-->
+            <a href="#"> <!--Change this for the final url destination-->
+                <img src="https://placehold.co/940x125" alt="banner img">
+            </a>
+        </div>
+        <h2>Multiple Banners</h2>
+        <div class="banner banner-grid mb-40">
+            <a href="#">
+                <img src="https://placehold.co/616x125" alt="banner img">
+            </a>
+            <a href="#">
+                <img src="https://placehold.co/314x125" alt="banner img">
+            </a>
+        </div>  
+    </div>
+
+        
+
+</body>
+
+</html>

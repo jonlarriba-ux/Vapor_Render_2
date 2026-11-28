@@ -1,0 +1,74 @@
+{% extends 'shop/base_shop.html' %}
+
+{% load static %}
+{%load vapor_tags%}
+
+{% block title %}{{tag.name}}{% endblock title%} <!--Poner de título el nombre de la categoria-->
+
+{%block pageBody%}
+<h1>{{tag.name}}</h1>
+        <div class="container mb-40"> 
+            <a> 
+                {%with "images/Categories/"|add:tag.get_image_name|add:".jpg" as image_static%}
+                    <img src={% static image_static %} alt="banner img" class="categoryAndDeveloperImage">
+                {%endwith%}
+               
+            </a>
+        </div>
+        <h2 class="description">{{tag.description}}</h2>
+
+        <div class="categoryContainer">
+            <div class="banner banner-grid mb-40">            
+                
+                {%if games_list|length >= 1 %}
+                {%with games_list|index:0 as index_data%}
+                <a href="{% url 'game' index_data.get_url_name %}">
+                        {%with "images/HorizontalCover/"|add:index_data.get_image_name|add:".jpg" as image_static%}
+                        <img src={% static image_static %} alt="banner img" class="categorySmallImg">
+                        {%endwith%}
+                        
+                    {%endwith%}
+                    
+                </a>
+                {%endif%}
+
+                {%if games_list|length >= 2 %}
+                {%with games_list|index:1 as index_data%}
+                <a href="{% url 'game' index_data.get_url_name %}">
+                    {%with "images/HorizontalCover/"|add:index_data.get_image_name|add:".jpg" as image_static%}
+                        <img src={% static image_static %} alt="banner img" class="categoryBigImg">
+                    {%endwith%}
+                    
+                    {%endwith%}
+                    
+                    
+                </a>
+                {%endif%}
+
+                {%if games_list|length >= 3 %}
+                {%with games_list|index:2 as index_data%}
+                <a href="{% url 'game' index_data.get_url_name %}">
+                    
+                    {%with "images/HorizontalCover/"|add:index_data.get_image_name|add:".jpg" as image_static%}
+                        <img src={% static image_static %} alt="banner img" class="categorySmallImg">
+                    {%endwith%}
+                    
+                        {%endwith%}
+                </a>
+                {%endif%}
+    
+       
+            </div>
+        </div>
+            <!--Al ultimo banner banner-grid ponerle mb-40 para que haya hueco abajo-->    
+
+            <!--NOTA: pasarlo a este nivel de detalle después de la entrega intermedia-->
+            <!--Para Julen-->
+            <!--Es una plantilla de buscar juegos de cierto genero. Maximo 12 juegos. 3 por fila--> 
+            <!--En el banner debe estar la foto de banner del genero. Esto es, habra una foto del tamaño del de la plantilla que habra que poner ahi-->
+            <!--En el titulo debe estar el nombre del genero-->  
+            <!--En la descripcion hacer como con el titulo, el que le corresponda--> 
+            <!--En las imagenes. Si hay 3 juegos en el genero, pues habra 3 imagenes. En caso de que un genero tenga 3 o mas juegos,
+                poner 3 juegos por linea hasta que haya 12 juegos en total. Sino, poner los que haya para rellenar-->
+            
+{%endblock pageBody%}

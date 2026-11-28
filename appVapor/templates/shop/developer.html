@@ -1,0 +1,71 @@
+{% extends 'shop/base_shop.html' %}
+
+{% load static %}
+
+{% load vapor_tags %}
+
+{% block title %}{{developer.name}}{% endblock title%} <!--Poner de título el nombre del juego-->
+
+{%block pageBody%}
+<h1>{{developer.name}}</h1>
+        <div class="container mb-40"> 
+            <a> 
+                
+                {%with "images/Devs/"|add:developer.get_image_name|add:".jpg" as image_static%}
+                    <img src={% static image_static %} alt="banner img" class="categoryAndDeveloperImage">
+                {%endwith%}
+            </a>
+        </div>
+        <h2 class="description">{{developer.description}}</h2>
+        <div class="categoryContainer">
+            <div class="banner banner-grid mb-40">   
+                {%if games_list|length >= 1 %}
+                    {%with games_list|index:0 as index_data%}
+                    <a href="{% url 'game' index_data.get_url_name %}">
+                    
+                            {%with "images/HorizontalCover/"|add:index_data.get_image_name|add:".jpg" as image_static%}
+                            <img src={% static image_static %} alt="banner img" class="categorySmallImg">
+                            {%endwith%}
+                        
+                    
+                        
+                    </a>
+                    {%endwith%}
+                {%endif%}
+
+                {%if games_list|length >= 2 %}
+                {%with games_list|index:1 as index_data%}
+                <a href="{% url 'game' index_data.get_url_name %}">
+                    
+                    {%with "images/HorizontalCover/"|add:index_data.get_image_name|add:".jpg" as image_static%}
+                        <img src={% static image_static %} alt="banner img" class="categoryBigImg">
+                    {%endwith%}
+           
+                   
+                    
+                </a>
+                        
+                {%endwith%}
+                {%endif%}
+
+                {%if games_list|length >= 3 %}
+                    {%with games_list|index:2 as index_data%}
+                        <a href="{% url 'game' index_data.get_url_name %}">
+                            {%with "images/HorizontalCover/"|add:index_data.get_image_name|add:".jpg" as image_static%}
+                                <img src={% static image_static %} alt="banner img" class="categorySmallImg">
+                            {%endwith%}
+                        </a>
+                    {%endwith%}
+                {%endif%}
+
+            </div>
+        </div>
+            <!--Igual que en category.html: al ultimo banner banner-grid ponerle mb-40 para que haya hueco abajo-->    
+             <!--Para Julen-->
+            <!--Es una plantilla de buscar juegos de developer. Tantos juegos como tenga el developer--> 
+            <!--En el banner debe estar la foto de banner del developer. Esto es, habra una foto del tamaño del de la plantilla que habra que poner ahi-->
+            <!--En el titulo debe estar el nombre del developer-->  
+            <!--En la descripcion hacer como con el titulo, el que le corresponda--> 
+            <!--En las imagenes. Si hay 3 juegos en el developer, pues habra 3 imagenes. En caso de que un developer tenga 3 o mas juegos,
+                poner 3 juegos por linea hasta que llegue al numero total de los juegos del developer. Sino, poner los que haya para rellenar-->
+{%endblock pageBody%}
