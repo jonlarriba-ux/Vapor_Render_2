@@ -95,7 +95,7 @@ WSGI_APPLICATION = 'vapor.wsgi.application'
 # }
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgres://vapordb_user:VtMZs6fagavWFKYszoV1YAiwMStE1lKd@dpg-dc5hevvf3r2c73et0efg-a:5432/vaporDB',
+        default='postgresql://vapordb_user:VtMZs6fagavWFKYszoV1YAiwMStE1lKd@dpg-dc5hevvf3r2c73et0efg-a.virginia-postgres.render.com/vapordb',
         conn_max_age=600,
         ssl_require=True
 }
