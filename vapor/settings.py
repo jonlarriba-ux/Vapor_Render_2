@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-gi&5v@zeka)+$hh2at7dtt30*bi^ml7ljp13=zwf^xgryy&9j0
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ["vapor-render-2.onrender.com"]
 
 
 # Application definition
