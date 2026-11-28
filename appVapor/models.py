@@ -3,8 +3,8 @@ import math
 
 # Create your models here.
 class Tag(models.Model):
-    name = models.CharField(max_length=50)
-    description = models.CharField(max_length=300)
+    name = models.CharField(max_length=5000)
+    description = models.CharField(max_length=3000)
 
     def __str__(self):
         return self.name
@@ -23,8 +23,8 @@ class Tag(models.Model):
 
     
 class Dev(models.Model):
-    name = models.CharField(max_length=50)
-    description = models.CharField(max_length=300)
+    name = models.CharField(max_length=5000)
+    description = models.CharField(max_length=3000)
 
     def __str__(self):
         return self.name
@@ -43,7 +43,7 @@ class Dev(models.Model):
 
 
 class Sale_event(models.Model):
-    name = models.CharField(max_length=50)
+    name = models.CharField(max_length=5000)
     min_discount = models.PositiveSmallIntegerField()
     start_date = models.DateField()
     end_date = models.DateField()
@@ -57,8 +57,8 @@ class Sale_event(models.Model):
 
 
 class Game(models.Model):
-    title = models.CharField(max_length=50)
-    short_description = models.CharField(max_length=300)
+    title = models.CharField(max_length=5000)
+    short_description = models.CharField(max_length=3000)
     price = models.PositiveSmallIntegerField()
     tags = models.ManyToManyField(Tag)
     realese_date = models.DateField()
