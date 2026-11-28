@@ -98,6 +98,7 @@ DATABASES = {
         default='postgresql://vapordb_user:VtMZs6fagavWFKYszoV1YAiwMStE1lKd@dpg-dc5hevvf3r2c73et0efg-a.virginia-postgres.render.com/vapordb',
         conn_max_age=600,
         ssl_require=True
+    )
 }
 
 # Password validation
