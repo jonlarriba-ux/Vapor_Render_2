@@ -95,10 +95,9 @@ WSGI_APPLICATION = 'vapor.wsgi.application'
 # }
 DATABASES = {
     'default': dj_database_url.config(
-        # Replace this value with your local database's connection string.
-        default='postgresql://postgres:postgres@localhost:5432/vap',
-        conn_max_age=600
-    )
+        default='postgres://vapordb_user:VtMZs6fagavWFKYszoV1YAiwMStE1lKd@dpg-dc5hevvf3r2c73et0efg-a:5432/vaporDB',
+        conn_max_age=600,
+        ssl_require=True
 }
 
 # Password validation
