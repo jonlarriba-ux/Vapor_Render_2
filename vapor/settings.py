@@ -29,6 +29,9 @@ SECRET_KEY = 'django-insecure-gi&5v@zeka)+$hh2at7dtt30*bi^ml7ljp13=zwf^xgryy&9j0
 DEBUG = True
 
 ALLOWED_HOSTS = ["vapor-render-2.onrender.com"]
+RENDER_EXTERNAL_HOSTNAME = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
+if RENDER_EXTERNAL_HOSTNAME:
+    ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
 
 # Application definition
@@ -95,7 +98,7 @@ WSGI_APPLICATION = 'vapor.wsgi.application'
 # }
 DATABASES = {
     'default': dj_database_url.config(
-        default='postgresql://vapordb_user:VtMZs6fagavWFKYszoV1YAiwMStE1lKd@dpg-dc5hevvf3r2c73et0efg-a.virginia-postgres.render.com/vapordb',
+        default='postgresql://vapordb_user:VtMZs6fagavWFKYszoV1YAiwMStE1lKd@dpg-dc5hevvf3r2c73et0efg-a/vapordb',
         conn_max_age=600,
     )
 }
